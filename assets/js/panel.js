@@ -297,7 +297,7 @@ function renderizarEjercicios(rutina) {
 
     const etiquetas = document.createElement("div");
     etiquetas.className = "fila-serie-etiquetas";
-    etiquetas.innerHTML = "<span>Serie</span><span>Reps</span><span>Peso (kg)</span><span></span>";
+    etiquetas.innerHTML = "<span>Serie</span><span>Reps</span><span>Peso / Placa</span><span></span>";
     tabla.appendChild(etiquetas);
 
     ejercicio.series.forEach((serie, indice) => {
@@ -322,13 +322,12 @@ function renderizarEjercicios(rutina) {
       });
 
       const inputPeso = document.createElement("input");
-      inputPeso.type = "number";
-      inputPeso.min = "0";
-      inputPeso.step = "0.5";
+      inputPeso.type = "text";
+      inputPeso.maxLength = 24;
       inputPeso.className = "input-serie";
-      inputPeso.value = serie.peso;
+      inputPeso.value = serie.peso !== undefined && serie.peso !== null ? serie.peso : "";
       inputPeso.addEventListener("input", () => {
-        serie.peso = Number(inputPeso.value) || 0;
+        serie.peso = inputPeso.value;
         window.Almacenamiento.actualizarEjercicio(ejercicio, datos, false);
       });
 
@@ -372,7 +371,7 @@ function renderizarEjercicios(rutina) {
 
         const pesoAnt = document.createElement("span");
         pesoAnt.className = "serie-anterior-peso";
-        pesoAnt.textContent = anterior.peso + " kg";
+        pesoAnt.textContent = String(anterior.peso !== undefined && anterior.peso !== null ? anterior.peso : "");
 
         gridAnterior.appendChild(etiqueta);
         gridAnterior.appendChild(repsAnt);
@@ -553,7 +552,7 @@ function renderizarSesiones() {
       const resumen = document.createElement("p");
       resumen.className = "sesion-series-resumen";
       resumen.textContent = ejercicio.series
-        .map((serie, idx) => "S" + (idx + 1) + ": " + serie.reps + "×" + serie.peso + " kg")
+        .map((serie, idx) => "S" + (idx + 1) + ": " + serie.reps + "×" + (serie.peso !== undefined && serie.peso !== null ? serie.peso : ""))
         .join("  ·  ");
 
       bloque.appendChild(ejNombre);
@@ -780,7 +779,7 @@ formGuardarSesion.addEventListener("submit", async (evento) => {
     nota: (ejercicio.nota || "").trim(),
     series: ejercicio.series.map((serie) => ({
       reps: Number(serie.reps) || 0,
-      peso: Number(serie.peso) || 0
+      peso: typeof serie.peso === "string" ? serie.peso.trim() : serie.peso ?? ""
     }))
   }));
 
