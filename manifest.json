@@ -1,0 +1,23 @@
+{
+  "name": "SeriNota",
+  "short_name": "SeriNota",
+  "description": "Una app para anotar tus series, repeticiones y pesos del gimnasio tan rápido como en tu bloc de notas.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0a",
+  "theme_color": "#dc2626",
+  "orientation": "portrait",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

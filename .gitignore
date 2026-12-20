@@ -1,0 +1,14 @@
+# Variables de entorno reales
+.env
+.env.local
+.env.*.local
+
+# Dependencias y build
+node_modules/
+.vercel/
+
+# Sistema operativo y editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

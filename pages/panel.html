@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="rojo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#dc2626">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SeriNota">
+  <title>Panel — SeriNota</title>
+  <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/estilos.css">
+  <link rel="stylesheet" href="../assets/css/panel.css">
+</head>
+<body>
+  <div class="layout-panel">
+    <header class="encabezado-panel">
+      <a href="../index.html" class="marca-panel">
+        Seri<span class="texto-color-principal">Nota</span>
+      </a>
+      <span id="saludo-usuario" class="saludo-usuario" hidden></span>
+      <nav class="nav-escritorio" aria-label="Navegación principal">
+        <button type="button" class="nav-btn activo" data-vista="rutinas">Rutinas</button>
+        <button type="button" class="nav-btn" data-vista="historial">Historial</button>
+        <button type="button" class="nav-btn" data-vista="notas">Notas</button>
+        <button type="button" class="nav-btn" data-vista="ajustes">Ajustes</button>
+      </nav>
+    </header>
+
+    <main class="contenido-panel">
+      <section id="vista-rutinas" class="vista">
+        <div id="lista-rutinas-contenedor" class="bloque-vista">
+          <div class="cabecera-seccion">
+            <h1 class="titulo-seccion">Rutinas</h1>
+          </div>
+
+          <form id="form-nueva-rutina" class="fila-inline">
+            <input
+              type="text"
+              id="input-nueva-rutina"
+              class="input-campo"
+              placeholder="Nueva rutina"
+              maxlength="60"
+              required
+            >
+            <button type="submit" class="boton boton-primario boton-corto">Agregar</button>
+          </form>
+
+          <div id="lista-rutinas" class="lista-tarjetas"></div>
+        </div>
+
+        <div id="detalle-rutina-contenedor" class="bloque-vista" hidden>
+          <div class="cabecera-detalle">
+            <button type="button" id="btn-volver-rutinas" class="btn-texto">Volver</button>
+            <button type="button" id="btn-eliminar-rutina" class="btn-texto btn-peligro">Eliminar rutina</button>
+          </div>
+
+          <h1 id="titulo-rutina-activa" class="titulo-seccion"></h1>
+
+          <form id="form-nuevo-ejercicio" class="fila-inline">
+            <input
+              type="text"
+              id="input-nuevo-ejercicio"
+              class="input-campo"
+              placeholder="Agregar ejercicio"
+              maxlength="80"
+              required
+            >
+            <button type="submit" class="boton boton-primario boton-corto">Agregar</button>
+          </form>
+
+          <p id="ultima-vez-rutina" class="texto-ultima-vez" hidden></p>
+
+          <div id="lista-ejercicios" class="lista-ejercicios"></div>
+
+          <form id="form-guardar-sesion" class="tarjeta-guardar-sesion">
+            <div class="campo-panel">
+              <label for="input-fecha-sesion">Fecha de la sesión</label>
+              <input type="date" id="input-fecha-sesion" class="input-campo" required>
+            </div>
+            <button type="submit" class="boton boton-primario">Guardar sesión</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="vista-historial" class="vista" hidden>
+        <div class="cabecera-seccion">
+          <h1 class="titulo-seccion">Historial</h1>
+        </div>
+
+        <div class="tarjeta-calendario">
+          <div class="cabecera-calendario">
+            <button type="button" id="btn-mes-anterior" class="btn-mes" aria-label="Mes anterior">&lsaquo;</button>
+            <span id="titulo-mes" class="titulo-mes"></span>
+            <button type="button" id="btn-mes-siguiente" class="btn-mes" aria-label="Mes siguiente">&rsaquo;</button>
+          </div>
+          <div class="dias-semana" aria-hidden="true">
+            <span>L</span>
+            <span>M</span>
+            <span>X</span>
+            <span>J</span>
+            <span>V</span>
+            <span>S</span>
+            <span>D</span>
+          </div>
+          <div id="cuadricula-calendario" class="cuadricula-calendario"></div>
+          <button type="button" id="btn-limpiar-fecha" class="btn-texto" hidden>Ver todas las sesiones</button>
+        </div>
+
+        <div id="lista-sesiones" class="lista-ejercicios"></div>
+      </section>
+
+      <section id="vista-notas" class="vista" hidden>
+        <div class="cabecera-seccion">
+          <h1 class="titulo-seccion">Notas</h1>
+        </div>
+
+        <form id="form-nota" class="tarjeta-nota">
+          <div class="campo-panel">
+            <label for="input-fecha-nota">Fecha</label>
+            <input type="date" id="input-fecha-nota" class="input-campo" required>
+          </div>
+          <div class="campo-panel">
+            <label for="input-texto-nota">Nota del día</label>
+            <textarea
+              id="input-texto-nota"
+              class="textarea-nota"
+              rows="7"
+              placeholder="Escribe o pega tus notas del gimnasio..."
+              required
+            ></textarea>
+          </div>
+          <button type="submit" class="boton boton-primario">Guardar nota</button>
+        </form>
+
+        <div id="lista-notas" class="lista-tarjetas"></div>
+      </section>
+
+      <section id="vista-ajustes" class="vista" hidden>
+        <div class="cabecera-seccion">
+          <h1 class="titulo-seccion">Ajustes</h1>
+        </div>
+
+        <div class="tarjeta-ajuste">
+          <h2 class="subtitulo-tarjeta">Color principal</h2>
+          <p class="texto-ayuda">Elige el color para los botones y resaltados.</p>
+          <div class="grupo-colores" role="group" aria-label="Colores disponibles">
+            <button type="button" class="opcion-color" data-color="rojo" aria-label="Rojo" aria-pressed="true"></button>
+            <button type="button" class="opcion-color" data-color="azul" aria-label="Azul" aria-pressed="false"></button>
+            <button type="button" class="opcion-color" data-color="verde" aria-label="Verde" aria-pressed="false"></button>
+            <button type="button" class="opcion-color" data-color="morado" aria-label="Morado" aria-pressed="false"></button>
+            <button type="button" class="opcion-color" data-color="naranja" aria-label="Naranja" aria-pressed="false"></button>
+          </div>
+        </div>
+
+        <div id="tarjeta-cuenta" class="tarjeta-ajuste" hidden>
+          <h2 class="subtitulo-tarjeta">Cuenta</h2>
+          <p id="texto-usuario-activo" class="texto-ayuda"></p>
+          <button type="button" id="btn-cerrar-sesion" class="boton boton-secundario">Cerrar sesión</button>
+        </div>
+
+        <div id="tarjeta-datos-locales" class="tarjeta-ajuste">
+          <h2 class="subtitulo-tarjeta">Datos locales</h2>
+          <p class="texto-ayuda">Restaura las rutinas, sesiones y notas de ejemplo en este navegador.</p>
+          <button type="button" id="btn-reiniciar-datos" class="boton boton-secundario">Restaurar ejemplos</button>
+        </div>
+
+        <a id="btn-salir-inicio" href="../index.html" class="boton boton-secundario">Salir al inicio</a>
+      </section>
+    </main>
+
+    <nav class="nav-movil" aria-label="Navegación inferior">
+      <button type="button" class="nav-btn activo" data-vista="rutinas">Rutinas</button>
+      <button type="button" class="nav-btn" data-vista="historial">Historial</button>
+      <button type="button" class="nav-btn" data-vista="notas">Notas</button>
+      <button type="button" class="nav-btn" data-vista="ajustes">Ajustes</button>
+    </nav>
+  </div>
+
+  <div id="modal-confirmacion" class="modal-fondo" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+    <div class="modal-caja">
+      <h2 id="modal-titulo" class="modal-titulo">Confirmar acción</h2>
+      <p id="modal-mensaje" class="modal-mensaje"></p>
+      <div class="modal-acciones">
+        <button type="button" id="modal-cancelar" class="boton boton-secundario">Cancelar</button>
+        <button type="button" id="modal-confirmar" class="boton boton-primario">Eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-nota" class="modal-fondo" role="dialog" aria-modal="true" aria-labelledby="modal-nota-fecha" hidden>
+    <div class="modal-caja modal-caja-nota">
+      <div class="encabezado-ejercicio">
+        <h2 id="modal-nota-fecha" class="modal-titulo"></h2>
+        <button type="button" id="modal-nota-cerrar" class="btn-texto">Cerrar</button>
+      </div>
+
+      <div id="modal-nota-lectura" class="modal-nota-lectura">
+        <p id="modal-nota-texto" class="modal-nota-texto"></p>
+        <div class="modal-acciones">
+          <button type="button" id="modal-nota-editar" class="boton boton-primario">Editar</button>
+        </div>
+      </div>
+
+      <form id="form-editar-nota" class="modal-nota-lectura" hidden>
+        <div class="campo-panel">
+          <label for="editar-nota-fecha">Fecha</label>
+          <input type="date" id="editar-nota-fecha" class="input-campo" required>
+        </div>
+        <div class="campo-panel">
+          <label for="editar-nota-texto">Nota</label>
+          <textarea id="editar-nota-texto" class="textarea-nota" rows="9" required></textarea>
+        </div>
+        <div class="modal-acciones">
+          <button type="button" id="editar-nota-cancelar" class="boton boton-secundario">Cancelar</button>
+          <button type="submit" class="boton boton-primario">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/tema.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/cliente-supabase.js"></script>
+  <script src="../assets/js/datos-ejemplo.js"></script>
+  <script src="../assets/js/almacenamiento.js"></script>
+  <script src="../assets/js/panel.js"></script>
+</body>
+</html>

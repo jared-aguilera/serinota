@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es" data-tema="rojo">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#dc2626">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SeriNota">
+  <title>Iniciar sesión — SeriNota</title>
+  <link rel="icon" type="image/png" href="../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/estilos.css">
+  <link rel="stylesheet" href="../assets/css/entrar.css">
+</head>
+<body>
+  <div class="pagina-entrar">
+    <main class="contenedor-entrar">
+      <h1 class="entrar-titulo">
+        Seri<span class="titulo-color-principal">Nota</span>
+      </h1>
+
+      <form id="form-entrar" class="tarjeta-entrar" novalidate>
+        <div class="campo">
+          <label for="usuario">Usuario</label>
+          <input
+            type="text"
+            id="usuario"
+            name="usuario"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="Tu nombre de usuario"
+            required
+          >
+        </div>
+
+        <div class="campo">
+          <label for="contrasena">Contraseña</label>
+          <input
+            type="password"
+            id="contrasena"
+            name="contrasena"
+            autocomplete="current-password"
+            placeholder="Tu contraseña"
+            required
+          >
+        </div>
+
+        <p id="mensaje-entrar" class="mensaje-entrar" role="alert" hidden></p>
+
+        <button type="submit" class="boton boton-primario">
+          Entrar
+        </button>
+      </form>
+
+      <a href="../index.html" class="enlace-volver">Volver</a>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../assets/js/tema.js"></script>
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/cliente-supabase.js"></script>
+  <script src="../assets/js/entrar.js"></script>
+</body>
+</html>
