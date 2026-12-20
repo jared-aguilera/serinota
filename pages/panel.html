@@ -193,6 +193,22 @@
     </div>
   </div>
 
+  <div id="modal-editar-ejercicio" class="modal-fondo" role="dialog" aria-modal="true" aria-labelledby="modal-ejercicio-titulo" hidden>
+    <div class="modal-caja">
+      <h2 id="modal-ejercicio-titulo" class="modal-titulo">Editar ejercicio</h2>
+      <form id="form-editar-ejercicio" class="modal-nota-lectura">
+        <div class="campo-panel">
+          <label for="input-editar-ejercicio">Nombre</label>
+          <input type="text" id="input-editar-ejercicio" class="input-campo" maxlength="80" required>
+        </div>
+        <div class="modal-acciones">
+          <button type="button" id="editar-ejercicio-cancelar" class="boton boton-secundario">Cancelar</button>
+          <button type="submit" class="boton boton-primario">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="modal-nota" class="modal-fondo" role="dialog" aria-modal="true" aria-labelledby="modal-nota-fecha" hidden>
     <div class="modal-caja modal-caja-nota">
       <div class="encabezado-ejercicio">

@@ -2,6 +2,7 @@ let datos = { rutinas: [], sesiones: [], notas: [] };
 let rutinaActivaId = null;
 let accionConfirmada = null;
 let notaActivaId = null;
+let ejercicioActivo = null;
 
 const ahoraInicial = new Date();
 let mesCalendario = ahoraInicial.getMonth();
@@ -67,6 +68,11 @@ const editarNotaFecha = document.getElementById("editar-nota-fecha");
 const editarNotaTexto = document.getElementById("editar-nota-texto");
 const editarNotaCancelar = document.getElementById("editar-nota-cancelar");
 
+const modalEditarEjercicio = document.getElementById("modal-editar-ejercicio");
+const formEditarEjercicio = document.getElementById("form-editar-ejercicio");
+const inputEditarEjercicio = document.getElementById("input-editar-ejercicio");
+const editarEjercicioCancelar = document.getElementById("editar-ejercicio-cancelar");
+
 function obtenerHoy() {
   const ahora = new Date();
   const mes = String(ahora.getMonth() + 1).padStart(2, "0");
@@ -121,6 +127,18 @@ function abrirModalNota(nota, iniciarEdicion) {
 function cerrarModalNota() {
   notaActivaId = null;
   modalNota.setAttribute("hidden", "");
+}
+
+function abrirModalEditarEjercicio(ejercicio) {
+  ejercicioActivo = ejercicio;
+  inputEditarEjercicio.value = ejercicio.nombre;
+  modalEditarEjercicio.removeAttribute("hidden");
+  inputEditarEjercicio.focus();
+}
+
+function cerrarModalEditarEjercicio() {
+  ejercicioActivo = null;
+  modalEditarEjercicio.setAttribute("hidden", "");
 }
 
 function obtenerUltimaFechaRutina(rutinaId, fechaLimite) {
@@ -261,7 +279,7 @@ function renderizarEjercicios(rutina) {
     return;
   }
 
-  rutina.ejercicios.forEach((ejercicio) => {
+  rutina.ejercicios.forEach((ejercicio, indiceEjercicio) => {
     const tarjeta = document.createElement("div");
     tarjeta.className = "tarjeta-ejercicio";
 
@@ -271,6 +289,55 @@ function renderizarEjercicios(rutina) {
     const titulo = document.createElement("h2");
     titulo.className = "nombre-ejercicio";
     titulo.textContent = ejercicio.nombre;
+
+    const accionesEj = document.createElement("div");
+    accionesEj.className = "acciones-ejercicio";
+
+    const btnSubir = document.createElement("button");
+    btnSubir.type = "button";
+    btnSubir.className = "btn-mover";
+    btnSubir.textContent = "↑";
+    btnSubir.setAttribute("aria-label", "Subir ejercicio");
+    btnSubir.disabled = indiceEjercicio === 0;
+    btnSubir.addEventListener("click", async () => {
+      const lista = rutina.ejercicios;
+      const temp = lista[indiceEjercicio - 1];
+      lista[indiceEjercicio - 1] = lista[indiceEjercicio];
+      lista[indiceEjercicio] = temp;
+      renderizarEjercicios(rutina);
+      await window.Almacenamiento.reordenarEjercicios(rutina, datos);
+    });
+
+    const btnBajar = document.createElement("button");
+    btnBajar.type = "button";
+    btnBajar.className = "btn-mover";
+    btnBajar.textContent = "↓";
+    btnBajar.setAttribute("aria-label", "Bajar ejercicio");
+    btnBajar.disabled = indiceEjercicio === rutina.ejercicios.length - 1;
+    btnBajar.addEventListener("click", async () => {
+      const lista = rutina.ejercicios;
+      const temp = lista[indiceEjercicio + 1];
+      lista[indiceEjercicio + 1] = lista[indiceEjercicio];
+      lista[indiceEjercicio] = temp;
+      renderizarEjercicios(rutina);
+      await window.Almacenamiento.reordenarEjercicios(rutina, datos);
+    });
+
+    accionesEj.appendChild(btnSubir);
+    accionesEj.appendChild(btnBajar);
+
+    encabezado.appendChild(titulo);
+    encabezado.appendChild(accionesEj);
+    tarjeta.appendChild(encabezado);
+
+    const filaAcciones = document.createElement("div");
+    filaAcciones.className = "fila-acciones-ejercicio";
+
+    const btnEditar = document.createElement("button");
+    btnEditar.type = "button";
+    btnEditar.className = "btn-texto";
+    btnEditar.textContent = "Editar";
+    btnEditar.addEventListener("click", () => abrirModalEditarEjercicio(ejercicio));
 
     const btnEliminar = document.createElement("button");
     btnEliminar.type = "button";
@@ -288,9 +355,9 @@ function renderizarEjercicios(rutina) {
       );
     });
 
-    encabezado.appendChild(titulo);
-    encabezado.appendChild(btnEliminar);
-    tarjeta.appendChild(encabezado);
+    filaAcciones.appendChild(btnEditar);
+    filaAcciones.appendChild(btnEliminar);
+    tarjeta.appendChild(filaAcciones);
 
     const tabla = document.createElement("div");
     tabla.className = "tabla-series";
@@ -312,12 +379,12 @@ function renderizarEjercicios(rutina) {
       num.textContent = String(indice + 1);
 
       const inputReps = document.createElement("input");
-      inputReps.type = "number";
-      inputReps.min = "0";
+      inputReps.type = "text";
+      inputReps.maxLength = 30;
       inputReps.className = "input-serie";
-      inputReps.value = serie.reps;
+      inputReps.value = serie.reps !== undefined && serie.reps !== null ? serie.reps : "";
       inputReps.addEventListener("input", () => {
-        serie.reps = Number(inputReps.value) || 0;
+        serie.reps = inputReps.value;
         window.Almacenamiento.actualizarEjercicio(ejercicio, datos, false);
       });
 
@@ -367,7 +434,7 @@ function renderizarEjercicios(rutina) {
 
         const repsAnt = document.createElement("span");
         repsAnt.className = "serie-anterior-reps";
-        repsAnt.textContent = anterior.reps + " reps";
+        repsAnt.textContent = String(anterior.reps !== undefined && anterior.reps !== null ? anterior.reps : "");
 
         const pesoAnt = document.createElement("span");
         pesoAnt.className = "serie-anterior-peso";
@@ -668,7 +735,36 @@ document.addEventListener("keydown", (evento) => {
       cerrarModal();
     } else if (!modalNota.hasAttribute("hidden")) {
       cerrarModalNota();
+    } else if (!modalEditarEjercicio.hasAttribute("hidden")) {
+      cerrarModalEditarEjercicio();
     }
+  }
+});
+
+editarEjercicioCancelar.addEventListener("click", cerrarModalEditarEjercicio);
+
+modalEditarEjercicio.addEventListener("click", (evento) => {
+  if (evento.target === modalEditarEjercicio) {
+    cerrarModalEditarEjercicio();
+  }
+});
+
+formEditarEjercicio.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  if (!ejercicioActivo) {
+    return;
+  }
+  const nuevoNombre = inputEditarEjercicio.value.trim();
+  if (!nuevoNombre) {
+    return;
+  }
+  ejercicioActivo.nombre = nuevoNombre;
+  window.Almacenamiento.actualizarEjercicio(ejercicioActivo, datos, true);
+  cerrarModalEditarEjercicio();
+
+  const rutina = datos.rutinas.find((item) => item.id === rutinaActivaId);
+  if (rutina) {
+    renderizarEjercicios(rutina);
   }
 });
 
@@ -778,7 +874,7 @@ formGuardarSesion.addEventListener("submit", async (evento) => {
     nombre: ejercicio.nombre,
     nota: (ejercicio.nota || "").trim(),
     series: ejercicio.series.map((serie) => ({
-      reps: Number(serie.reps) || 0,
+      reps: typeof serie.reps === "string" ? serie.reps.trim() : serie.reps ?? "",
       peso: typeof serie.peso === "string" ? serie.peso.trim() : serie.peso ?? ""
     }))
   }));

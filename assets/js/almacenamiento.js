@@ -233,6 +233,7 @@ function actualizarEjercicio(ejercicio, datosLocales, inmediato) {
     await cliente()
       .from("ejercicios_rutina")
       .update({
+        nombre: ejercicio.nombre,
         nota: ejercicio.nota || "",
         series: ejercicio.series
       })
@@ -248,6 +249,22 @@ function actualizarEjercicio(ejercicio, datosLocales, inmediato) {
   } else {
     temporizadoresEjercicio[ejercicio.id] = setTimeout(enviar, 400);
   }
+}
+
+async function reordenarEjercicios(rutina, datosLocales) {
+  if (estaEnDemo()) {
+    guardarDatosLocal(datosLocales);
+    return;
+  }
+
+  await Promise.all(
+    rutina.ejercicios.map((ej, indice) =>
+      cliente()
+        .from("ejercicios_rutina")
+        .update({ orden: indice })
+        .eq("id", ej.id)
+    )
+  );
 }
 
 async function eliminarEjercicio(rutina, ejercicioId, datosLocales) {
@@ -378,6 +395,7 @@ window.Almacenamiento = {
   eliminarRutina,
   crearEjercicio,
   actualizarEjercicio,
+  reordenarEjercicios,
   eliminarEjercicio,
   crearSesion,
   eliminarSesion,
